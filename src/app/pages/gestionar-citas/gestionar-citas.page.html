@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestionar Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- 🔹 Formulario reactivo -->
+  <form [formGroup]="formCita" (ngSubmit)="agregarCita()">
+
+    <ion-item>
+      <ion-label position="floating">Texto de la cita</ion-label>
+      <ion-input formControlName="texto"></ion-input>
+    </ion-item>
+    <div *ngIf="formCita.get('texto')?.invalid && formCita.get('texto')?.touched" style="color:red; margin:4px 0;">
+      La frase debe tener al menos 5 caracteres
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Autor</ion-label>
+      <ion-input formControlName="autor"></ion-input>
+    </ion-item>
+    <div *ngIf="formCita.get('autor')?.invalid && formCita.get('autor')?.touched" style="color:red; margin:4px 0;">
+      El autor debe tener al menos 2 caracteres
+    </div>
+
+    <ion-button expand="block" type="submit">
+      Agregar Cita
+    </ion-button>
+
+  </form>
+
+  <hr />
+
+  <!-- 🔹 Lista de citas existentes -->
+  <ion-list>
+    <ion-item *ngFor="let cita of citas; let i = index">
+      <ion-label>
+        <h2>"{{ cita.text }}"</h2>
+        <p>{{ cita.autor }}</p>
+      </ion-label>
+
+      <ion-button
+        color="danger"
+        fill="clear"
+        (click)="eliminarCita(i)">
+        Eliminar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,15 @@
+<ion-card *ngIf="cita">
+  <ion-card-content>
+    <h2>"{{ cita.text }}"</h2>
+    <p>— {{ cita.autor }}</p>
+
+    <ion-button
+  *ngIf="permitirBorrar"
+  expand="block"
+  color="danger"
+  (click)="onBorrarCita()">
+  Borrar cita
+  </ion-button>
+
+  </ion-card-content>
+</ion-card>
